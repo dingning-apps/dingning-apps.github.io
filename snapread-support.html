@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Support / 技术支持 — SnapRead Reader</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #e5e5ea;
+    --accent: #0066cc;
+    --bg: #ffffff;
+    --soft: #f5f5f7;
+    --soft-blue: #f0f6fc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 840px; margin: 0 auto; padding: 56px 24px 96px; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .nav { display: flex; gap: 8px; }
+  .nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--soft-blue);
+  }
+  .nav a:hover { background: #e3eef9; }
+  .lang-block { padding-top: 44px; }
+  h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+  .meta { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .lead { font-size: 16px; color: #3a3a3c; margin: 22px 0 28px; }
+  .callout {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 0 0 36px;
+  }
+  .callout strong { display: block; font-size: 14px; margin-bottom: 10px; }
+  .callout ul { margin: 0; padding-left: 20px; }
+  .callout li { margin: 4px 0; }
+  h2 {
+    font-size: 19px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin: 38px 0 12px;
+    padding-top: 4px;
+    font-weight: 650;
+  }
+  h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+  p { margin: 0 0 14px; }
+  ul.plain { padding-left: 20px; margin: 8px 0 16px; }
+  ul.plain li { margin: 6px 0; }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--soft-blue);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 18px 0 0;
+  }
+  a { color: var(--accent); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .lang-divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 72px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .lang-divider::before, .lang-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 1000;
+  }
+  .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .back-to-top:hover { background: var(--soft-blue); }
+  .back-to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .back-to-top svg { width: 20px; height: 20px; }
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 32px 20px 64px; }
+    h1 { font-size: 28px; }
+    .callout { padding: 16px 18px; }
+  }
+  @media print {
+    .nav { display: none; }
+    .wrap { max-width: none; padding: 0; }
+    .lang-divider { margin-top: 48px; }
+  }
+  hr {
+    height: 1px;
+    color: #d3d3d3;
+    background: #d3d3d3;
+    font-size: 0;
+    border: 0;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">SnapRead Reader · Support</div>
+    <nav class="nav">
+      <a href="#english">English</a>
+      <a href="#chinese">中文</a>
+    </nav>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <section class="lang-block" id="english" lang="en">
+
+    <h1>SnapRead Reader - Support</h1>
+
+    <p class="lead">Thank you for using SnapRead Reader.<br>SnapRead Reader helps you turn printed English text into speech. Choose your preferred reading character and voice, capture an English document, review the recognized text, and enjoy listening.</p>
+
+    <h2>How to Use</h2>
+    <h3><span class="num">1.</span>Choose a Reading Character</h3>
+    <p>Before capturing a document, select your preferred reading character. Each character has a predefined voice, allowing you to choose the voice you enjoy listening to.</p>
+
+    <h3><span class="num">2.</span>Capture a Document</h3>
+    <p>Take a photo of an English document and adjust the capture area to include the text you want to read.</p>
+
+    <h3><span class="num">3.</span>Review Recognized Text</h3>
+    <p>Check the recognized text and remove unwanted text regions if necessary.</p>
+
+    <h3><span class="num">4.</span>Listen to Your Text</h3>
+    <p>Start listening with your selected character's voice. You can tap a sentence to begin reading from that point.</p>
+
+    <h3><span class="num">5.</span>Manage Your Reading History</h3>
+    <p>Your previous reading records are available in the History section. Swipe left on a record to edit or delete it.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    
+    <h3>Q: Which languages are supported?</h3>
+    <p>A: SnapRead Reader currently supports English text recognition and English text-to-speech only.</p>
+    
+    <h3>Q: When should I choose a reading character?</h3>
+    <p>A: Select your preferred reading character before capturing a document. Each character comes with a predefined voice.</p>
+    
+    <h3>Q: Can I edit recognized text?</h3>
+    <p>A: Yes. You can review recognized text and remove unwanted text regions before listening. You can also edit saved text from your reading history.</p>
+    
+    <h3>Q: Can I start reading from a specific sentence?</h3>
+    <p>A: Yes. Tap the text at the desired position to start reading from there.</p>
+    
+    <h3>Q: How can I delete a reading record?</h3>
+    <p>A: Open History, swipe left on the record, and select Delete.</p>
+    
+    <h3>Q: Where can I report a problem or send feedback?</h3>
+    <p>A: Please contact us using the email address below.</p>
+    
+    <h2>Contact Us</h2>
+    <p>If you have questions, encounter a problem, or would like to share feedback, please contact us:<br>
+    <b>Email:</b> <a href="mailto:3262868009@qq.com">3262868009@qq.com</a><br>
+    We will do our best to assist you.</p>
+    
+    <h2>Privacy</h2>
+    <p>For information about how SnapRead Reader handles your data, please read our <a href="snapread-privacy-policy.html">Privacy Policy</a>.</p>
+    
+  </section>
+
+  <div class="lang-divider"><span>简体中文 / CHINESE</span></div>
+
+  <!-- ================= CHINESE ================= -->
+  <section class="lang-block" id="chinese" lang="zh-CN">
+
+      <h1>SnapRead Reader - 技术支持</h1>
+
+      <p class="lead">感谢您使用 SnapRead Reader。<br>SnapRead Reader 可以将纸质英文内容转换为语音。您可以先选择喜欢的朗读角色及对应声音，再拍摄英文文档、检查识别结果，最后开始聆听。</p>
+
+      <h2>使用指南</h2>
+      <h3><span class="num">1.</span>选择朗读角色</h3>
+      <p>在拍摄文档之前，先选择您喜欢的朗读角色。每个角色都对应预设的朗读声音，您可以根据自己的喜好进行选择。</p>
+
+      <h3><span class="num">2.</span>拍摄文档</h3>
+      <p>拍摄英文文档照片，并调整拍摄区域，将需要识别的文字包含在区域内。</p>
+
+      <h3><span class="num">3.</span>检查识别结果</h3>
+      <p>检查识别出的文本内容。如有不需要的文字区域，可以将其移除。</p>
+
+      <h3><span class="num">4.</span>开始朗读</h3>
+      <p>使用之前选择的角色声音开始朗读。您也可以点击指定文本，从对应位置开始播放。</p>
+
+      <h3><span class="num">5.</span>管理历史记录</h3>
+      <p>您可以在历史记录页面查看之前保存的阅读内容。向左滑动记录，可以选择修改或删除。</p>
+
+      <h2>常见问题</h2>
+      
+      <h3>问：SnapRead Reader 支持哪些语言？</h3>
+      <p>答：目前仅支持英文文本识别和英文语音朗读，暂不支持中文及其他语言。</p>
+      
+      <h3>问：什么时候选择朗读角色？</h3>
+      <p>答：请在拍摄文档之前选择朗读角色。每个角色都对应预先定义好的朗读声音。</p>
+      
+      <h3>问：可以修改识别出的文本吗？</h3>
+      <p>答：可以。您可以在朗读前检查识别结果并移除不需要的文字区域，也可以在历史记录中修改已保存的文本。</p>
+      
+      <h3>问：可以从指定句子开始朗读吗？</h3>
+      <p>答：可以。点击希望开始朗读的位置，即可从对应文本开始播放。</p>
+      
+      <h3>问：如何删除历史记录？</h3>
+      <p>答：进入历史记录页面，向左滑动对应记录，然后选择删除。</p>
+      
+      <h3>问：如何反馈问题或提出建议？</h3>
+      <p>答：请通过下方邮箱联系我们。</p>
+      
+      <h2>联系我们</h2>
+      <p>如果您在使用过程中遇到问题，或者有任何建议，欢迎通过以下邮箱联系我们：<br>
+      <b>邮箱：</b> <a href="mailto:3262868009@qq.com">3262868009@qq.com</a><br>
+      我们会尽力为您提供帮助。</p>
+      
+      <h2>隐私政策</h2>
+      <p>有关 SnapRead Reader 如何处理您的数据，请阅读我们的<a href="snapread-privacy-policy.html">隐私政策</a>。</p>
+
+  </section>
+  <hr>
+  <p>© 2026 SnapRead Reader. All rights reserved.</p>
+
+</div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top / 回到顶部" title="Back to top / 回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var btn = document.getElementById('backToTop');
+  function toggle() {
+    if (window.scrollY > 240) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
